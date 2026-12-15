@@ -10,3 +10,25 @@ version = "12.3.0"
 vulnerability.ignore = true
 effectiveUntil = 2026-12-31T00:00:00Z
 reason = "homeassistant==2026.10.4 (pinned by pytest-homeassistant-custom-component==0.13.375, latest) hard-pins Pillow==12.3.0; test-only; company#682"
+
+# Dated security exception (#19, decision default; audit failure #18).
+# orjson 3.11.9 is hard-pinned by homeassistant==2026.10.4, which is pinned by
+# pytest-homeassistant-custom-component==0.13.375 (the latest release on PyPI).
+# No fixed orjson exists: each advisory lists last_affected 3.13.0, the latest release.
+# Test-only dependency: the product ships a YAML blueprint and no Python.
+# Removal condition: an orjson fix is released and Renovate bumps the plugin to a build
+# whose Home Assistant pins it.
+[[IgnoredVulns]]
+id = "PYSEC-2026-4403"
+ignoreUntil = 2027-01-31T00:00:00Z
+reason = "orjson 3.11.9 hard-pinned by homeassistant==2026.10.4 (test-only, via pytest-homeassistant-custom-component); no fixed release; #19"
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-4405"
+ignoreUntil = 2027-01-31T00:00:00Z
+reason = "orjson 3.11.9 hard-pinned by homeassistant==2026.10.4 (test-only, via pytest-homeassistant-custom-component); no fixed release; #19"
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-4406"
+ignoreUntil = 2027-01-31T00:00:00Z
+reason = "orjson 3.11.9 hard-pinned by homeassistant==2026.10.4 (test-only, via pytest-homeassistant-custom-component); no fixed release; #19"
