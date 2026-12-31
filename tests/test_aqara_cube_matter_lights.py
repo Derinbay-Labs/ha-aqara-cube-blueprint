@@ -12,7 +12,7 @@ from homeassistant.core import HomeAssistant, ServiceCall
 from homeassistant.setup import async_setup_component
 from homeassistant.util.yaml import load_yaml_dict
 import pytest
-from pytest_homeassistant_custom_component.common import async_mock_service
+from pytest_homeassistant.common import async_mock_service
 
 BLUEPRINT = "derinbay/aqara_cube_matter_lights.yaml"
 BLUEPRINT_FILE = Path(__file__).parents[1] / "blueprints" / "automation" / BLUEPRINT
